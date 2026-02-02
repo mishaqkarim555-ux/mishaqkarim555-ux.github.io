@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video & Games Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+    header {
+      padding: 16px;
+      background: #020617;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+      background: #020617;
+    }
+    nav button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      font-size: 1rem;
+    }
+    nav button:hover {
+      background: #1d4ed8;
+    }
+    .container {
+      padding: 20px;
+      display: none;
+    }
+    .container.active {
+      display: block;
+    }
+    iframe {
+      width: 100%;
+      max-width: 900px;
+      height: 500px;
+      border-radius: 12px;
+      border: none;
+    }
+    .center {
+      display: flex;
+      justify-content: center;
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      text-align: center;
+    }
+    a.game-link {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #2563eb;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    a.game-link:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🎮 Video & Games Hub 📺</header>
+
+  <nav>
+    <button onclick="showSection('youtube')">YouTube</button>
+    <button onclick="showSection('games')">Games</button>
+  </nav>
+
+  <div id="youtube" class="container active">
+    <div class="center">
+      <iframe 
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="note">Replace the video ID in the URL to watch a different YouTube video.</div>
+  </div>
+
+  <div id="games" class="container">
+    <div class="center">
+      <a class="game-link" href="https://www.crazygames.com/game/shell-shockers" target="_blank">
+        Play Shell Shockers
+      </a>
+    </div>
+    <div class="note">Click the button to open the game in a new tab (works reliably).</div>
+  </div>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
